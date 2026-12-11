@@ -18,8 +18,8 @@
 Production-ready **TypeScript Model Context Protocol (MCP) server** for **GPT Image 3 (Aurora) / GPT Image 3** on BeatAPI (`POST /v1/images/tasks`, default model `gpt-image-2.6-flare-beta`). Supports both **stdio** (Claude Desktop, Claude Code, Cursor, Windsurf, Cline, Glama) and **Streamable HTTP** (`/mcp`) with built-in `Idempotency-Key` protection, local file uploads via `POST /v1/files`, and zero-key offline pricing inspection.
 
 - **Model Page & Docs:** [beatapi.io/gpt-image-2-6-api](https://beatapi.io/gpt-image-2-6-api)
-- **66+ Verified Prompt Gallery (EN/ZH/JA):** [beatapi.io/gpt-image-2-6-prompts](https://beatapi.io/gpt-image-2-6-prompts)
-- **Official Launch & SDK 3.8.0 Guide:** [GPT Image 3 (Aurora) Leaks & Release Watch — BeatAPI Analysis](https://beatapi.io/blog/gpt-image-3-aurora-leaks)
+- **Verified Prompt Gallery:** [beatapi.io/gpt-image-2-6-prompts](https://beatapi.io/gpt-image-2-6-prompts)
+- **In-Depth Guide & Benchmarks:** [GPT Image 3 (Aurora) Leaks & Release Watch — BeatAPI Analysis](https://beatapi.io/blog/gpt-image-3-aurora-leaks)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
 - **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
@@ -63,7 +63,7 @@ Failed or moderation-blocked jobs are refunded automatically on BeatAPI. Pay-as-
 
 | Tool | BeatAPI Endpoint | Description |
 | --- | --- | --- |
-| `gpt_image3_generate_image` | `POST /v1/images/tasks` | Generate 1K, 2K, or 4K PNG/JPEG images from text across 11 aspect ratios. |
+| `gpt_image3_generate_image` | `POST /v1/images/tasks` | Generate 1K/2K/4K images (PNG/GIF) from text across 16 aspect ratios. |
 | `gpt_image3_edit_image` | `POST /v1/images/tasks` | Edit, relight, or remix 1 to 16 reference images in 1K–4K resolution. |
 | `gpt_image3_get_task` | `GET /v1/tasks/{task_id}` | Fetch task status, usage receipt, and final image URL (optional `wait_until_done`). |
 | `gpt_image3_upload_file` | `POST /v1/files` | Upload a local PNG/JPEG/WebP file (≤50 MB) and receive a public HTTPS URL. |
@@ -80,7 +80,7 @@ Failed or moderation-blocked jobs are refunded automatically on BeatAPI. Pay-as-
   "mcpServers": {
     "gpt-image-3": {
       "command": "npx",
-      "args": ["-y", "github:BeatAPI/gpt-image-3-mcp"],
+      "args": ["-y", "@beatapi/gpt-image-3-mcp"],
       "env": {
         "BEATAPI_API_KEY": "sk-your-beatapi-key"
       }
@@ -92,7 +92,7 @@ Failed or moderation-blocked jobs are refunded automatically on BeatAPI. Pay-as-
 ### 2. Claude Code CLI
 
 ```bash
-claude mcp add gpt-image-3 -e BEATAPI_API_KEY=sk-your-beatapi-key -- npx -y github:BeatAPI/gpt-image-3-mcp
+claude mcp add gpt-image-3 -e BEATAPI_API_KEY=sk-your-beatapi-key -- npx -y @beatapi/gpt-image-3-mcp
 ```
 
 ### 3. Run Locally from Source (stdio & Streamable HTTP)
