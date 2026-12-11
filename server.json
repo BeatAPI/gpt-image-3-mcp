@@ -20,7 +20,31 @@
     "url": "https://github.com/BeatAPI/gpt-image-3-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@beatapi/gpt-image-3-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BEATAPI_API_KEY",
+          "description": "Your BeatAPI Bearer API key from https://beatapi.io/dashboard/apikeys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "BEATAPI_MODEL",
+          "description": "Optional model ID override (defaults to gpt-image-2.6-flare-beta; also supports gpt-image-2.6-sunburst-beta, gpt-image-2.6-flare, gpt-image-2.6-sunburst)",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
