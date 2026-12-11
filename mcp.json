@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "gpt-image-3": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:BeatAPI/gpt-image-3-mcp"
+      ],
+      "env": {
+        "BEATAPI_API_KEY": "sk-your-beatapi-key"
+      }
+    }
+  }
+}
